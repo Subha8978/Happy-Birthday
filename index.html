@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Birthday, Madhulagnaa 💖</title>
+<meta name="description" content="A personalized birthday experience" />
+<!-- GOOGLE FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Auth overlay -->
+<div id="authOverlay" aria-modal="true" role="dialog" style="display:none">
+  <div class="authCard">
+    <div class="logo" aria-hidden="true">HB</div>
+    <h2 class="authTitle">Just for you 💖</h2>
+    <p class="authLead">Answer the riddle to enter:</p>
+    <form id="authForm" onsubmit="return false;">
+      <label class="authLabel" for="riddle">“Sweet as honey, shining bright,<br/>Guess the name that feels so right?”</label>
+      <input id="riddle" class="authInput" placeholder="Type the name here" autocomplete="off" />
+      <button id="authSubmit" class="btn authBtn" type="button">Unlock 🎉</button>
+    </form>
+    <div class="authHint muted">Hint: It's her lovely name ✨</div>
+  </div>
+</div>
+
+<!-- Canvas layers for confetti / fireworks / sparks -->
+<canvas id="confetti" style="position:fixed;inset:0;pointer-events:none;z-index:100;"></canvas>
+<canvas id="fireworks" style="position:fixed;inset:0;pointer-events:none;z-index:110;"></canvas>
+<!-- Global petals overlay -->
+<div id="globalPetals" class="petalsOverlay" aria-hidden="true"></div>
+
+<div class="wrap" role="main" aria-live="polite">
+  <header class="siteHeader">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">HB</div>
+      <div>
+        <h1>Happy Birthday — Madhulagnaa</h1>
+        <p class="lead">A celebration made with love 💖 — interactive, musical & full of memories</p>
+      </div>
+    </div>
+
+    <button id="menuToggle" class="hamburger" aria-label="Toggle navigation" aria-controls="siteNav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="siteNav" class="navLinks" aria-label="Primary">
+      <a href="#welcome">Welcome</a>
+      <a href="#cakeSection">Cake</a>
+      <a href="#wishSection">Letter</a>
+      <a href="#gallerySection">Gallery</a>
+      <a href="#musicSection">Playlist</a>
+      <a href="#funSection">Fun</a>
+      <a href="#giftSection">Gift</a>
+      <a href="#videoSection">Video</a>
+      <a href="#futureSection">Plans</a>
+      <a href="#feedbackSection">Feedback</a>
+      <a href="#finaleSection">Finale</a>
+    </nav>
+
+    <div class="controls" aria-hidden="false">
+      <button id="musicToggle" class="btn" title="Play/Pause music">🎵 Play Music</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 1. Welcome / Entry Section -->
+    <section id="welcome" class="card" aria-labelledby="welcomeTitle">
+      <div id="entryGate">
+        <div>
+          <h2 id="welcomeTitle">Welcome! Answer a quick question to enter 🎉</h2>
+          <p class="muted">Tell me your favorite thing about Madhulagnaa — then press Enter to open the surprise.</p>
+
+          <form id="gateForm" onsubmit="return false;" aria-label="Entry gate form">
+            <input id="nameInput" aria-label="Enter name (optional)" placeholder="Write her name (e.g. Madhulagnaa)" value="Madhulagnaa" />
+            <input id="question" aria-label="Favorite thing" placeholder="What's your favorite memory with her?" />
+            <button id="enterBtn" class="btn" type="button" aria-label="Enter site">Enter 🎉</button>
+          </form>
+        </div>
+
+        <div class="center">
+          <div>
+            <div style="text-align:right">
+              <div class="happy" id="happyText">Happy Birthday Madhulagnaa 🎂🎁</div>
+              <p class="muted" style="text-align:right;margin-top:6px">Click Enter to start the party</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="contentAfterGate" class="afterGate hidden">
+    <!-- 2. Animated Birthday Cake Section -->
+    <section id="cakeSection" class="card" aria-labelledby="cakeTitle">
+      <h2 id="cakeTitle">🎂 Make a wish — Blow the candles!</h2>
+      <p class="muted">Tap / click the candles to blow them out and trigger sparks & celebration.</p>
+
+      <div class="cakeWrap">
+        <div class="cake" id="cake" role="img" aria-label="Animated birthday cake">
+          <div class="layer bottom"></div>
+          <div class="layer middle"></div>
+          <div class="layer top"></div>
+          <div class="frosting"></div>
+
+          <div class="candles" id="candles">
+            <!-- 5 candles -->
+            <div class="candle" data-id="0" title="Click to blow out">
+              <div class="flame"></div>
+            </div>
+            <div class="candle" data-id="1" title="Click to blow out">
+              <div class="flame"></div>
+            </div>
+            <div class="candle" data-id="2" title="Click to blow out">
+              <div class="flame"></div>
+            </div>
+            <div class="candle" data-id="3" title="Click to blow out">
+              <div class="flame"></div>
+            </div>
+            <div class="candle" data-id="4" title="Click to blow out">
+              <div class="flame"></div>
+            </div>
+          </div>
+
+          <div class="sparks" id="sparks" aria-hidden="true"></div>
+        </div>
+
+        <div class="muted">Candles left: <span id="candlesLeft">5</span></div>
+      </div>
+    </section>
+
+    <!-- 3. Personalized Wish Section -->
+    <section id="wishSection" class="card" aria-labelledby="wishTitle">
+      <h2 id="wishTitle">💌 A Letter for You</h2>
+      <p class="muted">A personal message with an animated handwriting effect.</p>
+
+      <div class="letter">
+        <div class="typewriter" id="typewriter"></div>
+        <!-- floating hearts -->
+        <div class="hearts" id="hearts" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 4. Memories Gallery (Polaroid Circular) -->
+<section id="gallerySection" class="card" aria-labelledby="galleryTitle">
+  <h2 id="galleryTitle">📸 Our Memories</h2>
+  <p class="muted">A circular slideshow — tap a photo to enlarge.</p>
+  <div class="circular-gallery" id="circularGallery">
+    
+  </div>
+</section>
+
+    <!-- 5. Playlist QR Section -->
+    <section id="musicSection" class="card" aria-labelledby="musicTitle">
+      <h2 id="musicTitle">🎶 Playlist QR</h2>
+      <p class="muted">Scan to open the custom playlist for this page.</p>
+
+      <div class="qrWrap">
+        <div class="qrCard">
+          <img src="QR Code.jpeg" alt="Scan to open playlist" class="qrImg">
+        </div>
+        <div class="qrNote muted">Open your camera and scan the code</div>
+      </div>
+    </section>
+
+    <!-- 6. Fun Interactive Section -->
+    <section id="funSection" class="card" aria-labelledby="funTitle">
+      <h2 id="funTitle">✨ Fun & Games</h2>
+      <p class="muted">Pop balloons to reveal little wishes & play a quick quiz.</p>
+
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start">
+        <div style="flex:1;min-width:260px">
+          <div class="balloons" id="balloons">
+            <div class="balloon" data-wish="Always believe in yourself!">1</div>
+            <div class="balloon" data-wish="Travel together soon!">2</div>
+            <div class="balloon" data-wish="Late-night dessert dates!">3</div>
+            <div class="balloon" data-wish="A picnic next month!">4</div>
+          </div>
+          <div id="wishReveal" class="muted" style="margin-top:12px">Pop a balloon to reveal a wish.</div>
+        </div>
+
+        <div style="flex:1;min-width:240px">
+          <div style="background:var(--glass-2);padding:12px;border-radius:12px">
+            <div style="font-weight:700;margin-bottom:8px">Quick Quiz — How well do you know her?</div>
+            <div id="quizQ" class="muted">Q: What's her favorite snack?</div>
+            <div style="margin-top:8px;display:flex;gap:8px">
+              <button class="btn" data-answer="A">A: Chocolate</button>
+              <button class="btn" data-answer="B">B: Samosa</button>
+              <button class="btn" data-answer="C">C: Fruit</button>
+            </div>
+            <div id="quizResult" style="margin-top:8px;color:var(--muted)"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Gift Reveal Section -->
+    <section id="giftSection" class="card" aria-labelledby="giftTitle">
+      <h2 id="giftTitle">💝 Surprise Box</h2>
+      <p class="muted">Click the box to open — might reveal a poem, QR to a gift, or a secret message.</p>
+
+      <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+        <div class="surprise center" id="surpriseBox" role="button" tabindex="0" aria-pressed="false">
+          🎁 Open me
+        </div>
+
+        <div id="giftReveal" class="muted" style="max-width:520px;">
+          <!-- Will fill in with content (poem, QR) -->
+          <div id="poem" class="hidden">
+            <h3 style="margin:0;color:var(--accent)">A poem for you</h3>
+            <div class="petalsOverlay" id="poemPetals" aria-hidden="true"></div>
+            <p style="margin-top:8px;color:var(--muted);white-space:pre-line">Madhulagna, your name’s a song so sweet,
+Every moment with you feels complete.
+In your eyes, a universe shines,
+A spark of dreams, where hope entwines.
+
+You walk with courage, calm and strong,
+Turning struggles into a graceful song.
+A mind so bright, a heart so kind,
+Rare is the soul like yours to find.
+
+When you smile, the world feels new,
+Colors awaken, skies turn blue.
+And in your laughter, soft and near,
+I find a peace I hold so dear.
+
+So here’s to you, on this special day,
+May joy and love light up your way.
+For in my heart, it’s always true,
+Life feels sweeter… because of you. ❤️</p>
+          </div>
+          <div id="qr" class="hidden" style="margin-top:8px">
+            <div class="muted">Scan for a special surprise:</div>
+            <img id="qrImg" src="https://chart.googleapis.com/chart?cht=qr&chs=220x220&chl=https%3A%2F%2Fexample.com%2Fgift" alt="QR code to gift" style="margin-top:8px;border-radius:8px;">
+            <div class="muted" style="font-size:0.85rem;margin-top:6px">(Replace the QR URL in the code with your gift link)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Special Video Message -->
+    <section id="videoSection" class="card" aria-labelledby="videoTitle">
+      <h2 id="videoTitle">😂 A Funny Yet Beautiful Surprise</h2>
+      <button id="revealVideo" class="btn">Reveal 🎬</button>
+      <div class="videoWrap">
+        <video id="surpriseVideo" src="Video.mp4" controls preload="metadata" style="display:none;width:100%;height:auto"></video>
+        <div id="videoCover" class="center" style="position:absolute;inset:0;background:rgba(2,6,23,0.75);backdrop-filter:blur(2px);display:grid;place-items:center">
+          <div class="muted">Click “Reveal” to unwrap the surprise 🎁</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Future Memories / Promises -->
+    <section id="futureSection" class="card" aria-labelledby="futureTitle">
+      <h2 id="futureTitle">🌟 Future Adventures</h2>
+      <p class="muted">A scrolling list of promises & plans — personalized timeline.</p>
+
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <div class="timeline" id="timeline">
+          <div class="item">
+            <strong>Trip to the hills</strong>
+            <div class="muted">Plan: next winter</div>
+          </div>
+          <div class="item">
+            <strong>Beach day</strong>
+            <div class="muted">This summer</div>
+          </div>
+          <div class="item">
+            <strong>Cooking class with you</strong>
+            <div class="muted">Soon</div>
+          </div>
+          <div class="item">
+            <strong>Ride through the outskirts of the city</strong>
+            <div class="muted">One rainy day</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Feedback Section -->
+    <section id="feedbackSection" class="card" aria-labelledby="feedbackTitle">
+      <h2 id="feedbackTitle">📝 Anything you always wanted to say Subha but you didn't!</h2>
+      <p class="muted">Leave a heartfelt message. It'll be sent privately.</p>
+      <form id="feedbackForm" onsubmit="return false;" style="display:grid;gap:10px">
+        <input id="fbName" class="authInput" placeholder="Your name (optional)" autocomplete="off" />
+        <textarea id="fbMessage" class="authInput" placeholder="Write your message here..." rows="4" style="resize:vertical"></textarea>
+        <button id="fbSend" class="btn" type="button">Send Feedback 💌</button>
+        <div id="fbStatus" class="muted"></div>
+      </form>
+    </section>
+
+    <!-- 11. Grand Finale -->
+    <section id="finaleSection" class="card" aria-labelledby="finaleTitle">
+      <h2 id="finaleTitle">🎇 Grand Finale</h2>
+      <div class="finale">
+        <div style="font-family:'Great Vibes',cursive;font-size:2rem;color:var(--accent-2);">Happy Birthday, <span id="finalName">Madhulagnaa</span> 💖</div>
+        <div class="muted">You’re truly special — here’s one last surprise.</div>
+        <div class="surpriseNote" id="finalBtn">Click here for one last surprise 🎁</div>
+      </div>
+    </section>
+    </div>
+  </main>
+</div>
+
+<footer class="siteFooter" role="contentinfo">
+  <div class="footerInner">
+    <div class="footBrand">
+      <div class="logo" aria-hidden="true">HB</div>
+      <div>
+        <div class="footTitle">Made with 💖 for Madhulagnaa</div>
+        <div class="muted">Wishing you joy today and always</div>
+      </div>
+    </div>
+    <div class="footLinks">
+      <a href="#welcome">Welcome</a>
+      <a href="#gallerySection">Gallery</a>
+      <a href="#musicSection">Playlist</a>
+      <a href="#feedbackSection">Feedback</a>
+    </div>
+    <div class="footCopy muted">© <span id="yearNow"></span> With love ❤️</div>
+  </div>
+  
+</footer>
+
+<!-- Audio element -->
+<audio id="bgMusic" loop preload="auto">
+  <!-- Place Audio.mp3 next to index.html or change the path below -->
+  <source src="Audio.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<!-- EmailJS (client-only email sending) -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+  (function(){
+    // EmailJS public key set for direct sending
+    emailjs.init('cQ61Ww-_kKkkdN6qW');
+  })();
+  // Optional: if you already know your service/template, set them in script.js constants
+</script>
+<script src="script.js"></script>
+
+</body>
+</html>
